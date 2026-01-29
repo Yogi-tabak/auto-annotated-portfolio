@@ -268,10 +268,10 @@ const HomePage = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
             <div>
               <h2 className="text-4xl font-bold text-neutral-900 mb-6">
-                {portfolioData.philosophy.title}
+                {portfolioData?.philosophy?.title || "Design Philosophy"}
               </h2>
               <p className="text-lg text-neutral-600 leading-relaxed mb-8">
-                {portfolioData.philosophy.description}
+                {portfolioData?.philosophy?.description || "Creating user-centered designs that translate user and business needs into innovative products."}
               </p>
               <img
                 src="https://images.unsplash.com/photo-1587440871875-191322ee64b0"
