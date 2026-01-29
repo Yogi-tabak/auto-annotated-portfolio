@@ -8,7 +8,7 @@ import { Separator } from '../components/ui/separator';
 import { 
   Mail, Phone, Linkedin, ExternalLink, 
   Award, CheckCircle, Lightbulb, ArrowRight,
-  Briefcase, Users, Globe, TrendingUp
+  Briefcase, Users, Globe, TrendingUp, Menu, X
 } from 'lucide-react';
 
 const HomePage = () => {
