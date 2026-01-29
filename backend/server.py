@@ -79,7 +79,9 @@ async def get_status_checks():
     
     return status_checks
 
-# Include the router in the main app
+# Include routers
+app.include_router(portfolio_routes.router)
+app.include_router(admin_routes.router)
 app.include_router(api_router)
 
 app.add_middleware(
