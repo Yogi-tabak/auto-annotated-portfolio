@@ -280,7 +280,7 @@ const HomePage = () => {
               />
             </div>
             <div className="grid grid-cols-1 gap-6">
-              {portfolioData.philosophy.principles.map((principle, index) => (
+              {(portfolioData?.philosophy?.principles || []).map((principle, index) => (
                 <Card key={index} className="p-6 hover:shadow-lg transition-shadow">
                   <h3 className="text-xl font-bold text-neutral-900 mb-3">
                     {principle.title}
