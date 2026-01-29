@@ -308,7 +308,7 @@ const HomePage = () => {
           </div>
 
           <div className="space-y-24">
-            {portfolioData.featuredProjects.map((project, index) => (
+            {(portfolioData?.featuredProjects || []).map((project, index) => (
               <div
                 key={project.id}
                 className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${
