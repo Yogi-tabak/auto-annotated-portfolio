@@ -63,6 +63,8 @@ const HomePage = () => {
             <div className="text-2xl font-bold text-neutral-900">
               {portfolioData.personal.name.split(' ')[0]}
             </div>
+            
+            {/* Desktop Navigation */}
             <div className="hidden md:flex items-center gap-8">
               <button
                 onClick={() => scrollToSection('about')}
@@ -103,7 +105,62 @@ const HomePage = () => {
                 Get in Touch
               </Button>
             </div>
+
+            {/* Mobile Menu Button */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden p-2 text-neutral-900 hover:bg-neutral-100 rounded-lg transition-colors"
+              aria-label="Toggle menu"
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
           </div>
+
+          {/* Mobile Navigation Menu */}
+          {mobileMenuOpen && (
+            <div className="md:hidden mt-4 pb-4 border-t border-neutral-200 pt-4">
+              <div className="flex flex-col gap-4">
+                <button
+                  onClick={() => scrollToSection('about')}
+                  className={`text-left text-base font-medium transition-colors py-2 ${
+                    activeSection === 'about' ? 'text-blue-600' : 'text-neutral-600 hover:text-neutral-900'
+                  }`}
+                >
+                  About
+                </button>
+                <button
+                  onClick={() => scrollToSection('projects')}
+                  className={`text-left text-base font-medium transition-colors py-2 ${
+                    activeSection === 'projects' ? 'text-blue-600' : 'text-neutral-600 hover:text-neutral-900'
+                  }`}
+                >
+                  Projects
+                </button>
+                <button
+                  onClick={() => scrollToSection('process')}
+                  className={`text-left text-base font-medium transition-colors py-2 ${
+                    activeSection === 'process' ? 'text-blue-600' : 'text-neutral-600 hover:text-neutral-900'
+                  }`}
+                >
+                  Process
+                </button>
+                <button
+                  onClick={() => scrollToSection('experience')}
+                  className={`text-left text-base font-medium transition-colors py-2 ${
+                    activeSection === 'experience' ? 'text-blue-600' : 'text-neutral-600 hover:text-neutral-900'
+                  }`}
+                >
+                  Experience
+                </button>
+                <Button
+                  onClick={() => scrollToSection('contact')}
+                  className="bg-blue-600 hover:bg-blue-700 text-white w-full"
+                >
+                  Get in Touch
+                </Button>
+              </div>
+            </div>
+          )}
         </div>
       </nav>
 
