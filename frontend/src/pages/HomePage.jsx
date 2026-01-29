@@ -226,34 +226,34 @@ const HomePage = () => {
               <div className="grid grid-cols-2 gap-6">
                 <Card className="p-6 bg-gradient-to-br from-blue-50 to-blue-100 border-none">
                   <div className="text-4xl font-bold text-blue-600 mb-2">
-                    {portfolioData.stats[0].value}
+                    {portfolioData?.stats?.[0]?.value || portfolioData?.personal?.yearsExperience || "24+"}
                   </div>
                   <div className="text-sm text-neutral-600 font-medium">
-                    {portfolioData.stats[0].label}
+                    {portfolioData?.stats?.[0]?.label || "Years Experience"}
                   </div>
                 </Card>
                 <Card className="p-6 bg-gradient-to-br from-teal-50 to-teal-100 border-none">
                   <div className="text-4xl font-bold text-teal-600 mb-2">
-                    {portfolioData.stats[1].value}
+                    {portfolioData?.stats?.[1]?.value || portfolioData?.personal?.projectsCompleted || "100+"}
                   </div>
                   <div className="text-sm text-neutral-600 font-medium">
-                    {portfolioData.stats[1].label}
+                    {portfolioData?.stats?.[1]?.label || "Projects Completed"}
                   </div>
                 </Card>
                 <Card className="p-6 bg-gradient-to-br from-purple-50 to-purple-100 border-none">
                   <div className="text-4xl font-bold text-purple-600 mb-2">
-                    {portfolioData.stats[2].value}
+                    {portfolioData?.stats?.[2]?.value || portfolioData?.personal?.clientsSatisfied || "50+"}
                   </div>
                   <div className="text-sm text-neutral-600 font-medium">
-                    {portfolioData.stats[2].label}
+                    {portfolioData?.stats?.[2]?.label || "Happy Clients"}
                   </div>
                 </Card>
                 <Card className="p-6 bg-gradient-to-br from-orange-50 to-orange-100 border-none">
                   <div className="text-4xl font-bold text-orange-600 mb-2">
-                    {portfolioData.stats[3].value}
+                    {portfolioData?.stats?.[3]?.value || "12+"}
                   </div>
                   <div className="text-sm text-neutral-600 font-medium">
-                    {portfolioData.stats[3].label}
+                    {portfolioData?.stats?.[3]?.label || "Countries Served"}
                   </div>
                 </Card>
               </div>
