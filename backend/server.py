@@ -1,4 +1,5 @@
 from fastapi import FastAPI, APIRouter
+from fastapi.staticfiles import StaticFiles
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -9,6 +10,7 @@ from pydantic import BaseModel, Field, ConfigDict
 from typing import List
 import uuid
 from datetime import datetime, timezone
+from routes import portfolio_routes, admin_routes
 
 
 ROOT_DIR = Path(__file__).parent
@@ -19,8 +21,19 @@ mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
+# Set database for routes
+portfolio_routes.set_db(db)
+admin_routes.set_db(db)
+
+# Create uploads directory
+uploads_dir = ROOT_DIR / 'uploads'
+uploads_dir.mkdir(exist_ok=True)
+
 # Create the main app without a prefix
 app = FastAPI()
+
+# Mount uploads directory
+app.mount("/uploads", StaticFiles(directory=str(uploads_dir)), name="uploads")
 
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
