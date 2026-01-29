@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { portfolioData } from '../data/mock';
+import { portfolioData as mockData } from '../data/mock';
+import axios from 'axios';
 import { Button } from '../components/ui/button';
 import { Card } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
@@ -11,9 +12,32 @@ import {
   Briefcase, Users, Globe, TrendingUp, Menu, X
 } from 'lucide-react';
 
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
+
 const HomePage = () => {
   const [activeSection, setActiveSection] = useState('hero');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [portfolioData, setPortfolioData] = useState(mockData);
+  const [loading, setLoading] = useState(true);
+
+  // Load portfolio data from backend
+  useEffect(() => {
+    loadPortfolioData();
+  }, []);
+
+  const loadPortfolioData = async () => {
+    try {
+      const response = await axios.get(`${API}/portfolio/`);
+      setPortfolioData(response.data);
+    } catch (error) {
+      console.error('Error loading portfolio:', error);
+      // Keep using mock data if API fails
+      setPortfolioData(mockData);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
