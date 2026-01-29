@@ -4,6 +4,7 @@ import HomePage from './pages/HomePage';
 import ProjectDetail from './pages/ProjectDetail';
 import AdminLogin from './pages/Admin/AdminLogin';
 import AdminDashboard from './pages/Admin/AdminDashboard';
+import EditModeToggle from './components/EditModeToggle';
 import { Toaster } from './components/ui/toaster';
 import './App.css';
 
@@ -17,6 +18,7 @@ function App() {
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
         </Routes>
+        <EditModeToggle />
         <Toaster />
       </BrowserRouter>
     </div>
